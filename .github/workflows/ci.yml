@@ -2,7 +2,7 @@ name: CI/CD .NET
 
 # AO FAZER O PUSH OU PULL REQUEST NA BRANCH MAIN
 
-"on":
+on:
   push:
     branches: ["main"]
   pull_request:
@@ -12,6 +12,7 @@ name: CI/CD .NET
 jobs: 
   build-and-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
 
@@ -33,9 +34,10 @@ jobs:
         
   deploy:
     needs: build-and-test
-    runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Deploy no Render
-        run: curl -X POST "https://api.render.com/deploy/srv-dcqk617lk1mc73bgrh1g?key=6RX99-5ZXeE"
+        run: curl --fail -X POST "https://api.render.com/deploy/srv-dcqk617lk1mc73bgrh1g?key=6RX99-5ZXeE"
