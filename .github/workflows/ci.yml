@@ -1,0 +1,41 @@
+name: CI/CD .NET
+
+# AO FAZER O PUSH OU PULL REQUEST NA BRANCH MAIN
+
+"on":
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+# ATIVIDADES
+jobs: 
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # SERVIÇOS UTILIZANDO O ACTIONS
+      - name: Checkout do código
+        uses: actions/checkout@v4 
+
+      - name: Configurar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # SERVIÇOS UTILIZANDO COMANDOS DOTNET 
+      - name: Restaurar dependencias
+        run: dotnet restore 
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+        
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+      - name: Deploy no Render
+        run: curl -X POST "https://api.render.com/deploy/srv-dcqk617lk1mc73bgrh1g?key=6RX99-5ZXeE"
