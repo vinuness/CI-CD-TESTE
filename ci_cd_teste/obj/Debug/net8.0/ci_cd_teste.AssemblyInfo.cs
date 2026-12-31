@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ci_cd_teste")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f811503e1834307ad4215c43dd0ee6a23ce4719f")]
 [assembly: System.Reflection.AssemblyProductAttribute("ci_cd_teste")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ci_cd_teste")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
