@@ -30,7 +30,7 @@ jobs:
         run: dotnet restore ci_cd_teste/ci_cd_teste.csproj
 
       - name: Build
-        run: dotnet build --no-restore --configuration Release
+        run: dotnet build ci_cd_teste/ci_cd_teste.csproj --no-restore --configuration Release
         
   deploy:
     needs: build-and-test
